@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -39,7 +39,11 @@ export default function LoginScreen() {
         style={styles.content}
       >
         <View style={styles.header}>
-          <Text style={styles.logo}>🛒 Induo</Text>
+          <Image 
+            source={require('../../assets/images/induo-logo.png')} 
+            style={styles.logo}
+            resizeMode="contain"
+          />
           <Text style={styles.tagline}>{t('buyTogether')}</Text>
         </View>
 
@@ -85,10 +89,9 @@ const styles = StyleSheet.create({
     marginBottom: 48,
   },
   logo: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#FF6B35',
-    marginBottom: 8,
+    width: 200,
+    height: 120,
+    marginBottom: 16,
   },
   tagline: {
     fontSize: 18,
