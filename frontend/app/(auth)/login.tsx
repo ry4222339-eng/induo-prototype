@@ -44,6 +44,7 @@ export default function LoginScreen() {
             style={styles.logo}
             resizeMode="contain"
           />
+          <Text style={styles.subtitle}>India's e-commerce</Text>
           <Text style={styles.tagline}>{t('buyTogether')}</Text>
         </View>
 
@@ -91,7 +92,15 @@ const styles = StyleSheet.create({
   logo: {
     width: 200,
     height: 120,
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#fff',
+    textAlign: 'center',
     marginBottom: 16,
+    letterSpacing: 1,
   },
   tagline: {
     fontSize: 18,
