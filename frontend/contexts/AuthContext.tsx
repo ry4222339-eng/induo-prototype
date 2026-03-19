@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { initializeApp } from 'firebase/app';
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, PhoneAuthProvider, signInWithCredential } from 'firebase/auth';
+import Constants from 'expo-constants';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDHWs7Vyen4fpRHQwO6TC_tzXfghIJuktY",
@@ -12,6 +13,9 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+// Get API URL from environment
+const API_URL = Constants.expoConfig?.extra?.apiUrl || 'https://group-buying-hub-2.preview.emergentagent.com';
 
 interface User {
   id: string;
@@ -82,17 +86,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const createUserProfile = async (phone: string, name: string, language: string, referredBy?: string) => {
     try {
-      const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
       const response = await fetch(`${API_URL}/api/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone, name, language, referred_by: referredBy }),
       });
 
-      if (!response.ok) throw new Error('Failed to create user');
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Failed to create user: ${errorText}`);
+      }
       
       const userData = await response.json();
-      await AsyncStorage.setItem('user', JSON.stringify(userData));
+      
+      // Try to save to AsyncStorage, but don't fail if it doesn't work (web compatibility)
+      try {
+        await AsyncStorage.setItem('user', JSON.stringify(userData));
+      } catch (storageError) {
+        console.warn('AsyncStorage not available, using memory storage');
+      }
+      
       setUser(userData);
     } catch (error) {
       console.error('Error creating user profile:', error);
@@ -103,7 +116,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const refreshUser = async () => {
     if (!user) return;
     try {
-      const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
       const response = await fetch(`${API_URL}/api/users/${user.id}`);
       if (response.ok) {
         const userData = await response.json();
