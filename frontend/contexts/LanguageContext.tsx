@@ -88,7 +88,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       await AsyncStorage.setItem('language', lang);
       setLanguageState(lang);
     } catch (error) {
-      console.error('Error saving language:', error);
+      console.warn('AsyncStorage not available for language, using memory only');
+      setLanguageState(lang); // Still set the language in state even if storage fails
     }
   };
 
