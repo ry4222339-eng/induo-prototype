@@ -103,6 +103,16 @@ export default function GroupsScreen() {
             <Text style={styles.shareButtonText}>{t('shareOnWhatsApp')}</Text>
           </TouchableOpacity>
         )}
+
+        {isCompleted && (
+          <TouchableOpacity 
+            style={styles.purchaseButton}
+            onPress={() => router.push(`/payment/${item.id}` as any)}
+          >
+            <Ionicons name="cart" size={20} color="#fff" />
+            <Text style={styles.purchaseButtonText}>Proceed to Payment</Text>
+          </TouchableOpacity>
+        )}
       </TouchableOpacity>
     );
   };
@@ -234,6 +244,20 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   shareButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  purchaseButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#4CAF50',
+    height: 44,
+    borderRadius: 8,
+    gap: 8,
+  },
+  purchaseButtonText: {
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',

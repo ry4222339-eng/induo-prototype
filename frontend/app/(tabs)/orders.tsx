@@ -67,7 +67,12 @@ export default function OrdersScreen() {
 
   const renderOrder = ({ item }: { item: Order }) => {
     return (
-      <View style={styles.orderCard}>
+      <TouchableOpacity 
+        style={styles.orderCard}
+        onPress={() => {
+          // Navigate to order detail or show more info
+        }}
+      >
         <View style={styles.orderHeader}>
           <View>
             <Text style={styles.orderId}>#{item.id.substring(0, 8)}</Text>
@@ -107,7 +112,38 @@ export default function OrdersScreen() {
             {item.payment_method === 'upi' ? 'UPI' : 'Cash on Delivery'}
           </Text>
         </View>
-      </View>
+
+        {/* Order Tracking Timeline */}
+        <View style={styles.timeline}>
+          <View style={styles.timelineItem}>
+            <View style={[styles.timelineDot, styles.timelineDotActive]} />
+            <Text style={styles.timelineText}>Order Placed</Text>
+            <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
+          </View>
+          
+          <View style={styles.timelineLine} />
+          
+          <View style={styles.timelineItem}>
+            <View style={[styles.timelineDot, item.payment_status === 'verified' && styles.timelineDotActive]} />
+            <Text style={styles.timelineText}>Payment {item.payment_status === 'verified' ? 'Verified' : 'Pending'}</Text>
+            {item.payment_status === 'verified' && (
+              <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
+            )}
+          </View>
+          
+          <View style={styles.timelineLine} />
+          
+          <View style={styles.timelineItem}>
+            <View style={[styles.timelineDot, item.delivery_status === 'delivered' && styles.timelineDotActive]} />
+            <Text style={styles.timelineText}>
+              {item.delivery_status === 'delivered' ? 'Delivered' : item.delivery_status === 'assigned' ? 'Out for Delivery' : 'Preparing'}
+            </Text>
+            {item.delivery_status === 'delivered' && (
+              <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
+            )}
+          </View>
+        </View>
+      </TouchableOpacity>
     );
   };
 
@@ -235,6 +271,38 @@ const styles = StyleSheet.create({
   paymentMethodText: {
     fontSize: 14,
     color: '#666',
+  },
+  timeline: {
+    marginTop: 16,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#f0f0f0',
+  },
+  timelineItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  timelineDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#E0E0E0',
+  },
+  timelineDotActive: {
+    backgroundColor: '#4CAF50',
+  },
+  timelineText: {
+    flex: 1,
+    fontSize: 14,
+    color: '#666',
+  },
+  timelineLine: {
+    width: 2,
+    height: 20,
+    backgroundColor: '#E0E0E0',
+    marginLeft: 5,
+    marginVertical: 4,
   },
   emptyContainer: {
     flex: 1,

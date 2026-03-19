@@ -227,7 +227,15 @@ export default function ProductDetailScreen() {
                   </View>
 
                   <View style={styles.groupActions}>
-                    {group.members.includes(user?.id || '') ? (
+                    {group.status === 'completed' && group.members.includes(user?.id || '') ? (
+                      <TouchableOpacity 
+                        style={styles.purchaseButton}
+                        onPress={() => router.push(`/payment/${group.id}` as any)}
+                      >
+                        <Ionicons name="cart" size={20} color="#fff" />
+                        <Text style={styles.purchaseButtonText}>Proceed to Payment</Text>
+                      </TouchableOpacity>
+                    ) : group.members.includes(user?.id || '') ? (
                       <>
                         <View style={styles.joinedBadge}>
                           <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
@@ -461,6 +469,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   joinButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#fff',
+  },
+  purchaseButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#4CAF50',
+    paddingVertical: 12,
+    borderRadius: 8,
+    gap: 8,
+  },
+  purchaseButtonText: {
     fontSize: 16,
     fontWeight: '600',
     color: '#fff',
