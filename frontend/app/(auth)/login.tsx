@@ -69,6 +69,13 @@ export default function LoginScreen() {
           >
             <Text style={styles.buttonText}>{loading ? 'Sending...' : t('sendOTP')}</Text>
           </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.adminLink}
+            onPress={() => router.push('/admin/login' as any)}
+          >
+            <Text style={styles.adminLinkText}>Admin Login</Text>
+          </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -151,5 +158,14 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: '600',
+  },
+  adminLink: {
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  adminLinkText: {
+    fontSize: 14,
+    color: '#666',
+    textDecorationLine: 'underline',
   },
 });

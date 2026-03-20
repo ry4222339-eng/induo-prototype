@@ -109,11 +109,16 @@ export default function HomeScreen() {
           <Text style={styles.greeting}>Hello, {user?.name}!</Text>
           <Text style={styles.tagline}>{t('buyTogether')}</Text>
         </View>
-        {user?.id === 'admin-id' && (
-          <TouchableOpacity onPress={() => router.push('/admin/dashboard' as any)}>
-            <Ionicons name="settings" size={28} color="#FF6B35" />
+        <View style={styles.headerActions}>
+          <TouchableOpacity onPress={() => router.push('/search' as any)} style={styles.iconButton}>
+            <Ionicons name="search" size={24} color="#FF6B35" />
           </TouchableOpacity>
-        )}
+          {user?.id === 'admin-id' && (
+            <TouchableOpacity onPress={() => router.push('/admin/dashboard' as any)} style={styles.iconButton}>
+              <Ionicons name="settings" size={24} color="#FF6B35" />
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
       <FlatList
@@ -146,6 +151,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     backgroundColor: '#fff',
+  },
+  headerActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  iconButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#FFF5F2',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   greeting: {
     fontSize: 24,
