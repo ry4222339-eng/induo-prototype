@@ -61,14 +61,17 @@ export default function ProfileScreen() {
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuItem}>
+          <TouchableOpacity 
+            style={styles.menuItem}
+            onPress={() => router.push('/referral' as any)}
+          >
             <View style={styles.menuLeft}>
               <Ionicons name="gift" size={24} color="#FF6B35" />
-              <Text style={styles.menuText}>Referral Code</Text>
+              <Text style={styles.menuText}>Referral & Rewards</Text>
             </View>
             <View style={styles.menuRight}>
               <Text style={styles.menuValue}>{user?.referral_code}</Text>
-              <Ionicons name="copy" size={20} color="#999" />
+              <Ionicons name="chevron-forward" size={20} color="#999" />
             </View>
           </TouchableOpacity>
 

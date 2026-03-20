@@ -122,6 +122,15 @@ export default function AdminDashboard() {
 
             <TouchableOpacity 
               style={styles.actionButton}
+              onPress={() => router.push('/admin/products' as any)}
+            >
+              <Ionicons name="cube" size={24} color="#FF6B35" />
+              <Text style={styles.actionText}>Manage Products</Text>
+              <Ionicons name="chevron-forward" size={24} color="#999" />
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.actionButton}
               onPress={() => router.push('/admin/manage-orders' as any)}
             >
               <Ionicons name="list" size={24} color="#FF6B35" />
@@ -131,7 +140,16 @@ export default function AdminDashboard() {
 
             <TouchableOpacity 
               style={styles.actionButton}
-              onPress={() => router.push('/admin/pickup-points' as any)}
+              onPress={() => router.push('/admin/flash-deals' as any)}
+            >
+              <Ionicons name="flash" size={24} color="#FF6B35" />
+              <Text style={styles.actionText}>Flash Deals</Text>
+              <Ionicons name="chevron-forward" size={24} color="#999" />
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.actionButton}
+              onPress={() => router.push('/admin/pickup-points-manage' as any)}
             >
               <Ionicons name="location" size={24} color="#FF6B35" />
               <Text style={styles.actionText}>Pickup Points</Text>
